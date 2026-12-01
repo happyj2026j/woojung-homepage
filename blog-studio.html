@@ -274,6 +274,15 @@ $("download").onclick = () => {
 </script>
 <script>
 // 기능 스크립트를 못 불러온 경우에도 반드시 안내가 보이도록 하는 안전장치
+(function () {
+  var LIVE = "https://happyj2026j.github.io/woojung-homepage/" + location.pathname.split("/").pop();
+  function warn(html) { var el = document.getElementById("err"); el.innerHTML = html; el.style.display = "block"; var em = document.getElementById("empty"); if (em) em.hidden = true; }
+  if (location.protocol === "file:") {
+    warn("⚠️ 이 페이지는 컴퓨터에 저장된 파일로 열려 있어 AI 기능이 동작하지 않습니다.<br>아래 인터넷 주소로 열어 주세요 (API 키도 그 주소에서 다시 저장해야 합니다).<br><a href=\"" + LIVE + "\" style=\"text-decoration:underline;font-weight:700\">" + LIVE + "</a>");
+    return;
+  }
+  setTimeout(function () { if (!window.__studioReady) warn("페이지 기능을 불러오지 못했습니다. Ctrl+F5로 새로고침해 주세요. 광고 차단·보안 프로그램이 있다면 이 사이트에서 꺼 주세요."); }, 5000);
+})();
 document.getElementById("form").addEventListener("submit", function (e) {
   if (window.__studioReady) return;
   e.preventDefault();
