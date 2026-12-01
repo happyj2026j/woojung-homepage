@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>블로그 스튜디오 | 우정부동산</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="studio/studio.css">
+<link rel="stylesheet" href="studio/studio.css?v=8">
 <style>
   .post{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 40px}
   .post h1{font-size:26px;color:var(--navy);line-height:1.4;margin-bottom:12px}
@@ -129,7 +129,8 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { generateJSON, HOUSE_RULES, OFFICE, mountKeyDialog, friendlyError } from "./studio/ai.js";
+import { generateJSON, HOUSE_RULES, OFFICE, mountKeyDialog, friendlyError } from "./studio/ai.js?v=8";
+window.__studioReady = true;
 mountKeyDialog();
 
 const $ = id => document.getElementById(id);
@@ -270,6 +271,16 @@ $("download").onclick = () => {
   a.download = (post.titles[titleIdx] || "블로그글").replace(/[\\/:*?"<>|]/g, "").slice(0, 60) + ".txt";
   a.click();
 };
+</script>
+<script>
+// 기능 스크립트를 못 불러온 경우에도 반드시 안내가 보이도록 하는 안전장치
+document.getElementById("form").addEventListener("submit", function (e) {
+  if (window.__studioReady) return;
+  e.preventDefault();
+  var el = document.getElementById("err");
+  el.textContent = "페이지 기능을 불러오지 못했습니다. Ctrl+F5로 새로고침해 주세요. 광고 차단·보안 프로그램이 있다면 이 사이트에서 꺼 주세요.";
+  el.style.display = "block";
+});
 </script>
 </body>
 </html>

@@ -1,10 +1,11 @@
 // 우정부동산 스튜디오 공통 모듈 — Claude API 호출 + API 키 관리
 // API 키는 이 브라우저의 localStorage에만 저장되며, Anthropic API 외 어디에도 전송되지 않습니다.
+// Anthropic 공식 SDK (@anthropic-ai/sdk 1.15.0)를 사이트 안에 번들해 두고 사용합니다.
+// 외부 CDN이 막힌 환경을 대비해, 로컬 파일이 실패할 때만 esm.sh를 예비로 씁니다.
 let Anthropic;
-try {
-  ({ default: Anthropic } = await import("https://esm.sh/@anthropic-ai/sdk"));
-} catch (e) {
-  console.error("[우정부동산 스튜디오] SDK 로드 실패", e);
+for (const src of ["./vendor/anthropic-sdk.min.js?v=1.15.0", "https://esm.sh/@anthropic-ai/sdk@1.15.0"]) {
+  try { ({ default: Anthropic } = await import(src)); break; }
+  catch (e) { console.error("[우정부동산 스튜디오] SDK 로드 실패:", src, e); }
 }
 
 const KEY_NAME = "woojung_anthropic_api_key";
