@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 스튜디오 | 우정부동산</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="studio/studio.css">
+<style>
+  .post{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:36px 40px}
+  .post h1{font-size:26px;color:var(--navy);line-height:1.4;margin-bottom:12px}
+  .post .lead{font-size:15.5px;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px;margin:18px 0 26px}
+  .post h2{font-size:20px;color:var(--navy);margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .post p{font-size:15.5px;margin-bottom:12px;white-space:pre-line}
+  .post .img-tip{background:#f3f5f9;border:1px dashed #b9c3d3;border-radius:8px;padding:10px 14px;font-size:13px;color:#566177;margin:6px 0 16px}
+  .post .office{margin-top:32px;background:#f7f4ec;border-radius:10px;padding:18px 20px;font-size:14px;line-height:1.8}
+  .post .disclaimer{margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .titles{margin-bottom:18px}
+  .titles button{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:6px;font:inherit;font-size:14px;cursor:pointer}
+  .titles button:hover,.titles button.on{border-color:var(--gold);background:#fffaf0}
+  .side-h{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 8px}
+  .checks{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-top:16px;font-size:13.5px}
+  .checks li{margin-left:18px;margin-bottom:4px}
+  @media (max-width:600px){.post{padding:24px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">우정부동산</a>
+    <nav class="top-nav">
+      <a href="index.html">홈</a>
+      <a href="index.html#office">오시는길</a>
+      <a href="blog-studio.html" class="on">블로그 스튜디오</a>
+      <a href="card-news.html">카드뉴스 생성기</a>
+    </nav>
+    <button class="key-btn" data-open-key>🔑 <span id="keyStatus">API 키 미설정</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">BLOG STUDIO</p>
+    <h1>블로그 스튜디오</h1>
+    <p class="sub">주제를 입력하면 우정부동산의 작성 원칙(과장 금지·확인되지 않은 수치 표시)에 맞춰 네이버 블로그용 글을 만들어 드립니다. 완성된 글은 복사해서 네이버 블로그 글쓰기 창에 붙여 넣으면 됩니다.</p>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <form class="panel" id="form">
+    <h2>글 설정</h2>
+    <label for="topic">주제 *</label>
+    <textarea id="topic" rows="3" required placeholder="예: 반포래미안트리니원 전세 계약 전 꼭 확인할 5가지"></textarea>
+
+    <label for="type">글 유형</label>
+    <select id="type">
+      <option>정보·가이드 (계약 절차, 체크리스트)</option>
+      <option>단지 소개 (입지, 교통, 학군, 생활 편의)</option>
+      <option>시장 동향 해설 (실거래·통계 읽는 법)</option>
+      <option>재개발·재건축 해설</option>
+      <option>상가·상권 분석</option>
+      <option>사무소 소식·안내</option>
+    </select>
+
+    <label for="reader">주요 독자</label>
+    <select id="reader">
+      <option>실거주 목적 매수·임차 고객</option>
+      <option>일반 투자자</option>
+      <option>공인중개사 (공동중개)</option>
+      <option>상가 임차·매수 희망자</option>
+    </select>
+
+    <label for="length">분량</label>
+    <select id="length">
+      <option value="1500">짧게 (약 1,500자)</option>
+      <option value="2500" selected>보통 (약 2,500자)</option>
+      <option value="4000">길게 (약 4,000자)</option>
+    </select>
+
+    <label for="keywords">검색 키워드 (선택)</label>
+    <input id="keywords" placeholder="예: 반포 전세, 구반포역, 트리니원">
+    <p class="hint">쉼표로 구분하면 제목·본문에 자연스럽게 반영합니다.</p>
+
+    <label for="memo">꼭 넣을 내용 (선택)</label>
+    <textarea id="memo" rows="3" placeholder="예: 사무실에 배치도·평면도가 있어 방문 상담 시 동·호수 비교 가능"></textarea>
+
+    <button class="btn btn-gold btn-wide" id="go" type="submit">✍️ 블로그 글 생성</button>
+    <button class="btn btn-line btn-wide" id="demo" type="button" style="margin-top:8px">예시로 미리보기 (API 키 불필요)</button>
+    <p class="hint">생성에는 보통 30초~1분이 걸립니다. 생성할 때마다 Anthropic API 사용 요금이 발생합니다.</p>
+    <div class="notice">네이버 블로그는 외부 프로그램이 글을 올릴 수 있는 기능(API)을 제공하지 않습니다. 생성된 글을 <b>복사 → 네이버 글쓰기 창에 붙여넣기 → 사진 추가 → 발행</b> 순서로 올려 주세요.</div>
+  </form>
+
+  <section>
+    <div class="error" id="err"></div>
+    <div class="spinner" id="spin">글을 작성하고 있습니다… (30초~1분)</div>
+    <div class="empty panel" id="empty"><b>아직 생성된 글이 없습니다</b>왼쪽에서 주제를 입력하고 '블로그 글 생성'을 눌러 주세요.</div>
+
+    <div id="result" hidden>
+      <div class="toolbar">
+        <button class="btn btn-navy" id="copyRich">📋 서식 포함 복사 (네이버 붙여넣기용)</button>
+        <button class="btn btn-line" id="copyText">텍스트만 복사</button>
+        <button class="btn btn-line" id="copyTags">태그 복사</button>
+        <button class="btn btn-line" id="download">.txt 저장</button>
+        <a class="btn btn-gold" id="openNaver" target="_blank" rel="noopener" href="https://blog.naver.com/PostWriteForm.naver?blogId=happyj2026j">네이버 글쓰기 열기 ↗</a>
+      </div>
+      <div class="titles" id="titles"></div>
+      <article class="post" id="post"></article>
+      <div class="checks">
+        <p class="side-h">발행 전 확인</p>
+        <ul id="checks"></ul>
+      </div>
+      <p class="side-h" style="margin-top:16px">태그</p>
+      <div class="chips" id="tags"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="keyDialog">
+  <h3>Anthropic API 키 설정</h3>
+  <p>console.anthropic.com에서 발급한 API 키를 입력하세요. 키는 <b>이 브라우저에만 저장</b>되며 Anthropic API 호출에만 사용됩니다. 공용 PC에서는 사용 후 '삭제'를 눌러 주세요.</p>
+  <p>콘솔에서 월 사용 한도(Spend limit)를 설정해 두면 예상치 못한 요금을 막을 수 있습니다.</p>
+  <input id="keyInput" type="password" placeholder="sk-ant-..." autocomplete="off">
+  <div class="row">
+    <button class="btn btn-line" id="keyClear">저장된 키 삭제</button>
+    <button class="btn btn-line" id="keyCancel">취소</button>
+    <button class="btn btn-navy" id="keySave">저장</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { generateJSON, HOUSE_RULES, OFFICE, mountKeyDialog, friendlyError } from "./studio/ai.js";
+mountKeyDialog();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };
+
+const SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["titles", "intro", "sections", "conclusion", "tags", "checks"],
+  properties: {
+    titles: { type: "array", description: "제목 후보 3개. 첫 번째가 추천 제목", items: { type: "string" } },
+    intro: { type: "string", description: "도입부 2~4문장" },
+    sections: {
+      type: "array",
+      description: "본문 소제목 3~6개",
+      items: {
+        type: "object", additionalProperties: false,
+        required: ["heading", "body", "image_tip"],
+        properties: {
+          heading: { type: "string" },
+          body: { type: "string", description: "문단 사이는 빈 줄로 구분" },
+          image_tip: { type: "string", description: "이 위치에 넣으면 좋은 사진·이미지 설명. 필요 없으면 빈 문자열" }
+        }
+      }
+    },
+    conclusion: { type: "string", description: "마무리 문단. 상담 안내 1문장 포함" },
+    tags: { type: "array", description: "네이버 블로그 태그 8~12개, # 없이", items: { type: "string" } },
+    checks: { type: "array", description: "발행 전 대표가 사실 확인해야 할 항목. 없으면 빈 배열", items: { type: "string" } }
+  }
+};
+
+let post = null, titleIdx = 0;
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const topic = $("topic").value.trim();
+  if (!topic) return;
+  const prompt = `다음 조건으로 네이버 블로그 글을 작성해 주세요.
+
+- 주제: ${topic}
+- 글 유형: ${$("type").value}
+- 주요 독자: ${$("reader").value}
+- 분량: 본문 약 ${$("length").value}자
+- 검색 키워드: ${$("keywords").value.trim() || "(지정 없음)"}
+- 꼭 넣을 내용: ${$("memo").value.trim() || "(없음)"}
+
+네이버 검색에 맞게 제목 앞부분에 핵심 키워드를 두고, 소제목마다 독자가 바로 쓸 수 있는 정보를 넣어 주세요.
+마지막에 사무소 연락처를 직접 쓰지는 마세요 (페이지에서 자동으로 붙입니다).`;
+
+  setBusy(true);
+  try {
+    post = await generateJSON({
+      system: `당신은 우정부동산 대표의 블로그 글을 대신 쓰는 부동산 전문 작가입니다.\n${HOUSE_RULES}`,
+      prompt, schema: SCHEMA,
+    });
+    titleIdx = 0;
+    render();
+  } catch (err) {
+    $("err").textContent = friendlyError(err); $("err").style.display = "block";
+    if (!post) $("empty").hidden = false;
+  } finally { setBusy(false); }
+});
+
+$("demo").onclick = () => {
+  post = {
+    titles: ["(예시) 반포 전세 계약 전 꼭 확인할 3가지", "(예시) 전세 계약, 등기부에서 무엇을 봐야 할까", "(예시) 구반포역 전세 체크리스트"],
+    intro: "이 글은 화면 구성을 보여 드리는 예시입니다. 실제 글은 주제를 입력하고 '블로그 글 생성'을 누르면 만들어집니다.",
+    sections: [
+      { heading: "1. 소유자 확인", body: "등기사항증명서 갑구의 소유자와 계약 상대방의 신분증을 대조합니다.\n\n대리인이 나오면 위임장과 인감증명서를 확인합니다.", image_tip: "등기사항증명서 갑구 예시 이미지(개인정보 가림)" },
+      { heading: "2. 선순위 권리 확인", body: "을구의 근저당 채권최고액을 확인합니다. 현재 시세는 [확인 필요: 최근 실거래가]를 기준으로 따져 봅니다.", image_tip: "" },
+      { heading: "3. 잔금 당일 재확인", body: "계약 후 잔금 전까지 권리가 바뀔 수 있어, 잔금 당일 등기사항증명서를 다시 발급해 확인합니다.", image_tip: "사무실 상담 테이블 사진" },
+    ],
+    conclusion: "전세 계약 전 확인이 필요하시면 사무실로 문의해 주세요.",
+    tags: ["반포전세", "전세계약", "등기부등본", "구반포역", "우정부동산"],
+    checks: [],
+  };
+  titleIdx = 0; $("err").style.display = "none"; render();
+};
+
+function setBusy(b) {
+  $("go").disabled = b; $("go").textContent = b ? "생성 중…" : "✍️ 블로그 글 생성";
+  $("spin").style.display = b ? "block" : "none";
+  $("err").style.display = "none";
+  if (b) { $("empty").hidden = true; $("result").hidden = true; }
+}
+
+function officeBlock() {
+  return `<div class="office"><b>${OFFICE.name}</b> · ${OFFICE.ceo}<br>📍 ${OFFICE.address} (${OFFICE.subway})<br>📞 ${OFFICE.tel} · ✉️ ${OFFICE.email}</div>
+  <p class="disclaimer">※ 본 글은 일반 정보 제공 목적이며, 개별 거래는 공적 서류와 현장 확인이 필요합니다. 세금·법률 판단은 세무사·변호사 상담을 권합니다.</p>`;
+}
+
+function render() {
+  const p = post;
+  $("titles").innerHTML = `<p class="side-h">제목 후보 (클릭해서 선택)</p>` +
+    p.titles.map((t, i) => `<button type="button" data-i="${i}" class="${i === titleIdx ? "on" : ""}">${i === 0 ? "⭐ " : ""}${esc(t)}</button>`).join("");
+  $("titles").querySelectorAll("button").forEach(b => b.onclick = () => { titleIdx = +b.dataset.i; render(); });
+
+  $("post").innerHTML = `<h1>${esc(p.titles[titleIdx] || "")}</h1>
+    <p class="lead">${esc(p.intro)}</p>
+    ${p.sections.map(s => `<h2>${esc(s.heading)}</h2>
+      ${s.image_tip ? `<div class="img-tip">📷 사진 추천: ${esc(s.image_tip)}</div>` : ""}
+      ${s.body.split(/\n\s*\n/).map(par => `<p>${esc(par.trim())}</p>`).join("")}`).join("")}
+    <h2>마무리</h2><p>${esc(p.conclusion)}</p>
+    ${officeBlock()}`;
+
+  const autoChecks = ["노란 [확인 필요] 표시가 있으면 사실을 확인한 뒤 고쳐 주세요.", "매물 가격·동·호수를 쓸 경우 의뢰인 광고 동의를 받았는지 확인해 주세요."];
+  $("checks").innerHTML = [...p.checks, ...autoChecks].map(c => `<li>${esc(c)}</li>`).join("");
+  $("tags").innerHTML = p.tags.map(t => `<span class="chip">#${esc(t.replace(/^#/, ""))}</span>`).join("");
+  $("post").innerHTML = $("post").innerHTML.replace(/\[확인 필요[^\]]*\]/g, m => `<mark style="background:#fff1b8">${m}</mark>`);
+  $("result").hidden = false; $("empty").hidden = true;
+}
+
+function plainText() {
+  const p = post;
+  return [p.titles[titleIdx], "", p.intro, "",
+    ...p.sections.flatMap(s => [`■ ${s.heading}`, s.body, ""]),
+    "■ 마무리", p.conclusion, "",
+    `${OFFICE.name} · ${OFFICE.ceo}`, `${OFFICE.address} (${OFFICE.subway})`, `전화 ${OFFICE.tel} · 이메일 ${OFFICE.email}`, "",
+    "※ 본 글은 일반 정보 제공 목적이며, 개별 거래는 공적 서류와 현장 확인이 필요합니다.", "",
+    p.tags.map(t => "#" + t.replace(/^#/, "")).join(" ")].join("\n");
+}
+
+$("copyRich").onclick = async () => {
+  const html = $("post").innerHTML;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plainText()], { type: "text/plain" }) })]);
+  } catch { await navigator.clipboard.writeText(plainText()); }
+  toast("복사했습니다. 네이버 글쓰기 창에 붙여 넣으세요.");
+};
+$("copyText").onclick = async () => { await navigator.clipboard.writeText(plainText()); toast("텍스트를 복사했습니다."); };
+$("copyTags").onclick = async () => { await navigator.clipboard.writeText(post.tags.map(t => t.replace(/^#/, "")).join(",")); toast("태그를 복사했습니다."); };
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([plainText()], { type: "text/plain;charset=utf-8" }));
+  a.download = (post.titles[titleIdx] || "블로그글").replace(/[\\/:*?"<>|]/g, "").slice(0, 60) + ".txt";
+  a.click();
+};
+</script>
+</body>
+</html>
