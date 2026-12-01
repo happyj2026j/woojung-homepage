@@ -47,7 +47,7 @@
 </section>
 
 <main class="wrap layout">
-  <form class="panel" id="form">
+  <form class="panel" id="form" novalidate>
     <h2>글 설정</h2>
     <label for="topic">주제 *</label>
     <textarea id="topic" rows="3" required placeholder="예: 반포래미안트리니원 전세 계약 전 꼭 확인할 5가지"></textarea>
@@ -167,7 +167,9 @@ let post = null, titleIdx = 0;
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const topic = $("topic").value.trim();
-  if (!topic) return;
+  const showErr = m => { $("err").textContent = m; $("err").style.display = "block"; $("err").scrollIntoView({ behavior: "smooth", block: "center" }); };
+  if (!topic) { showErr("주제를 입력해 주세요. (맨 위 '주제' 칸)"); $("topic").focus(); return; }
+  if (!localStorage.getItem("woojung_anthropic_api_key")) { showErr("API 키가 저장되어 있지 않습니다. 오른쪽 위 '🔑 API 키 설정'을 눌러 키를 입력하고 저장해 주세요."); return; }
   const prompt = `다음 조건으로 네이버 블로그 글을 작성해 주세요.
 
 - 주제: ${topic}

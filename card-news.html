@@ -46,7 +46,7 @@
 </section>
 
 <main class="wrap layout">
-  <form class="panel" id="form">
+  <form class="panel" id="form" novalidate>
     <h2>카드뉴스 설정</h2>
     <label for="topic">주제 *</label>
     <textarea id="topic" rows="3" required placeholder="예: 전세 계약 전 등기부등본에서 꼭 볼 3가지"></textarea>
@@ -163,7 +163,9 @@ let data = null;
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const topic = $("topic").value.trim();
-  if (!topic) return;
+  const showErr = m => { $("err").textContent = m; $("err").style.display = "block"; $("err").scrollIntoView({ behavior: "smooth", block: "center" }); };
+  if (!topic) { showErr("주제를 입력해 주세요. (맨 위 '주제' 칸)"); $("topic").focus(); return; }
+  if (!localStorage.getItem("woojung_anthropic_api_key")) { showErr("API 키가 저장되어 있지 않습니다. 오른쪽 위 '🔑 API 키 설정'을 눌러 키를 입력하고 저장해 주세요."); return; }
   const n = +$("count").value;
   const prompt = `다음 주제로 인스타그램 카드뉴스를 만들어 주세요.
 
